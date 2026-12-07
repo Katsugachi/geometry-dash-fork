@@ -702,6 +702,10 @@
                                             _0x7d0bb5[_0x70a2ad(0x1ee)](0x0, _0x7d0bb5["lastIndexOf"]("/")) || "/"
                                         ),
                                             Module["FS"][_0x70a2ad(0x1ef)](_0x7d0bb5, _0x5b6983);
+                                        if (/^\/AppData\/(CCGameManager|CCLocalLevels)\.dat$/.test(_0x7d0bb5)) {
+                                            const gameSavePath = _0x7d0bb5.replace(/^\/AppData\//, "/Resources/");
+                                            Module.FS.writeFile(gameSavePath, _0x5b6983);
+                                        }
                                     }
                                     _0x3165e1[_0x70a2ad(0x1c2)]();
                                 } catch (_0x113d1a) {
