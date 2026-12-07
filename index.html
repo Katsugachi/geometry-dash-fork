@@ -183,6 +183,7 @@
                         const _0x296086 = _0x2fb374[_0x48dd7b[_0x54a865(0x16a)]],
                             _0x399ca6 =
                                 _0x48dd7b[_0x54a865(0x184)][_0x54a865(0x15b)](/^\//, "") + _0x48dd7b[_0x54a865(0x161)],
+                            relayUrls = _0x556174.map((relay) => relay + "?" + _0x296086 + "=" + encodeURIComponent(_0x399ca6)),
                             _0xcb64fb = [];
                         if (_0x296086 === "b" && _0x48dd7b["pathname"]["startsWith"]("/database/")) {
                             for (const _0x185c28 of _0xef93c5)
@@ -196,11 +197,9 @@
                                     _0x338cba + _0x54a865(0x155) + encodeURIComponent(_0x48dd7b["href"])
                                 );
                         }
-                        for (const _0x53f67d of _0x556174)
-                            _0xcb64fb[_0x54a865(0x1a6)](
-                                _0x53f67d + "?" + _0x296086 + "=" + encodeURIComponent(_0x399ca6)
-                            );
-                        return _0xcb64fb;
+                        const isLevelRead = _0x296086 === "b" &&
+                            /^\/database\/(?:getGJLevels|downloadGJLevel)\d+\.php$/.test(_0x48dd7b.pathname);
+                        return isLevelRead ? [...relayUrls, ..._0xcb64fb] : [..._0xcb64fb, ...relayUrls];
                     }
                     const _0x3708d7 = (_0x52e2c4) => _0x52e2c4 === 0x1ad || (_0x52e2c4 >= 0x1f4 && _0x52e2c4 <= 0x257);
                     window["fetch"] = async function (_0x4f1725, _0x2c6f99) {
